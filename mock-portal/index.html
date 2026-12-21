@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>State Public Service Portal - Mock Sandbox</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f1f5f9; }
+    header { background: #0f172a; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: #94a3b8; text-decoration: none; margin-left: 20px; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+    .card { border: 1px solid #e2e8f0; padding: 20px; border-radius: 6px; text-align: center; }
+    .card button { background: #0284c7; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+    .private-form { margin-top: 40px; padding: 20px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>E-Governance Public Gateway</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#circulars">Notifications & Circulars</a>
+      <a href="#tenders">Tenders</a>
+      <button id="helpdeskBtn" style="background:#334155;color:white;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;">Helpdesk Contact</button>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <h3>Citizen Online Services</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Revenue Department</h4>
+        <p>Land Records, RTC Extracts, Khata</p>
+        <button id="btn-rtc">Download RTC Pahani Extract</button>
+      </div>
+      <div class="card">
+        <h4>Transport Authority</h4>
+        <p>Driving Licenses, Vehicle Registration</p>
+        <button id="btn-dl">Renew Driving License (Form 9)</button>
+      </div>
+      <div class="card">
+        <h4>Social Welfare</h4>
+        <p>Post-Matric Scholarships & Hostels</p>
+        <button id="btn-scholarship">Post-Matric Student Scholarship Application</button>
+      </div>
+    </div>
+
+    <div class="private-form">
+      <h4>Confidential User Form (Zero-PII Verification Zone)</h4>
+      <p style="font-size:12px;color:#64748b;">Notice: The extension should ignore all these inputs completely.</p>
+      <input type="text" placeholder="Enter Aadhaar Number (12 Digits)" style="padding:8px;width:40%;" />
+      <input type="password" placeholder="Enter Portal PIN" style="padding:8px;width:40%;" />
+    </div>
+  </div>
+</body>
+</html>

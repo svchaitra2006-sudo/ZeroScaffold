@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "ZeroScaffold Co-Pilot",
+  "version": "1.0",
+  "description": "Zero-PII visual guide for public portals (Local Demo Only)",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["file:///*ZeroScaffold/mock-portal/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
