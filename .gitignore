@@ -1,0 +1,16 @@
+# Secrets
+.env
+server/.env
+*.env
+
+# Python venv & cache
+venv/
+server/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

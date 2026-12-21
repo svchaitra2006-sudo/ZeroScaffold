@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Driving License Renewal (Form 9) - Local Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding-bottom: 140px; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: white; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h2 { margin: 0; font-size: 18px; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-size: 14px; }
+    .layout { max-width: 1080px; margin: 24px auto; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 0 16px; }
+    .panel { background: white; padding: 22px; border-radius: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+    h3 { margin-top: 0; color: #b45309; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .field-group { margin-bottom: 15px; padding: 10px; border-radius: 6px; border: 1px solid transparent; transition: all 0.25s ease; }
+    .field-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #1e293b; }
+    .field-group input, .field-group select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 13px; background: white; }
+    .hint { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .private-box { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 6px; padding: 12px; margin-top: 18px; }
+    .btn-submit { width: 100%; padding: 11px; background: #b45309; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 10px; }
+    .btn-submit:hover { background: #92400e; }
+    #demo-confirmation { display: none; margin-top: 14px; padding: 12px; background: #dcfce7; border: 1px solid #86efac; border-radius: 6px; color: #166534; font-size: 13px; }
+    .sidebar h4 { margin: 0 0 8px 0; font-size: 14px; color: #b45309; }
+    .sidebar ul { padding-left: 18px; font-size: 12px; line-height: 1.65; color: #334155; }
+    .sidebar a { color: #b45309; font-weight: bold; font-size: 12px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-zs-page="dl-form">
+  <header>
+    <h2>Transport Authority — Form 9 Renewal</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dl-guidelines.html">Official Guidelines</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <form id="dl-form" class="panel">
+      <h3>Driving License Renewal Form 9 (Local Demo Only)</h3>
+
+      <div class="field-group">
+        <label for="dl-number">Existing Driving License Number</label>
+        <input id="dl-number" type="text" placeholder="e.g. KA01 20180012345" />
+      </div>
+
+      <div class="field-group">
+        <label for="dl-dob">Date of Birth</label>
+        <input id="dl-dob" type="date" />
+        <div class="hint">Determines whether Form 1 (under 40) or Form 1A (40+) applies in demo rules.</div>
+      </div>
+
+      <div class="field-group">
+        <label for="dl-expiry">Current DL Expiry Date</label>
+        <input id="dl-expiry" type="date" />
+      </div>
+
+      <div class="field-group">
+        <label for="vehicle-class">Vehicle Class</label>
+        <select id="vehicle-class">
+          <option value="LMV">LMV — Light Motor Vehicle (Car)</option>
+          <option value="MCWG">MCWG — Motorcycle with Gear</option>
+          <option value="TRANS">TRANS — Commercial / Transport Vehicle</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="rto-office">RTO / Issuing Office Code</label>
+        <input id="rto-office" type="text" placeholder="e.g. KA-04 / KA-50 (Demo)" />
+      </div>
+
+      <div class="field-group">
+        <label for="medical-needed">Medical / Fitness Declaration Type (Form 1 vs Form 1A)</label>
+        <select id="medical-needed">
+          <option value="form1">Form 1 — Self-Declaration (Under 40, Non-Transport)</option>
+          <option value="form1a">Form 1A — Doctor's Medical Certificate (Age 40+ or Transport)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="dl-copy">Upload Existing Driving License Copy (PDF, max 200 KB)</label>
+        <input id="dl-copy" type="file" accept=".pdf" />
+      </div>
+
+      <div class="field-group">
+        <label for="form-1a">Upload Form 1A Medical Certificate (PDF, max 200 KB — if 40+ or Transport)</label>
+        <input id="form-1a" type="file" accept=".pdf" />
+      </div>
+
+      <div class="field-group">
+        <label for="dl-photo">Upload Passport Photograph (JPG/JPEG, max 50 KB)</label>
+        <input id="dl-photo" type="file" accept=".jpg,.jpeg" />
+      </div>
+
+      <div class="field-group">
+        <label for="dl-address">Upload Address Proof (Optional, PDF, max 200 KB)</label>
+        <input id="dl-address" type="file" accept=".pdf" />
+      </div>
+
+      <div class="private-box">
+        <strong style="font-size:13px;color:#9f1239;">Confidential Test Inputs (Zero-PII Verification Zone)</strong>
+        <p style="font-size:11px;color:#64748b;margin:4px 0 8px 0;">Type fake text here while testing — ZeroScaffold ignores input values and does not send them to the backend.</p>
+        <div class="field-group" style="padding:4px 0;margin-bottom:8px;">
+          <label for="mock-aadhaar">Dummy Aadhaar Number (12 digits)</label>
+          <input id="mock-aadhaar" type="text" placeholder="Fake test value only" />
+        </div>
+        <div class="field-group" style="padding:4px 0;margin-bottom:0;">
+          <label for="mock-pin">Dummy Portal PIN</label>
+          <input id="mock-pin" type="password" placeholder="Fake test value only" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Form 9 Renewal (Local Demo)</button>
+      <div id="demo-confirmation">
+        Demo Form 9 submission recorded locally in your browser only. No data or payment was sent anywhere.
+      </div>
+    </form>
+
+    <aside class="panel sidebar" data-zs-guideline="true">
+      <h4>Quick Official Guidelines (Form 9)</h4>
+      <ul>
+        <li><strong>Form 9:</strong> Standard Driving License renewal application.</li>
+        <li><strong>DL Number:</strong> Printed on front of license (e.g. KA01 20180012345).</li>
+        <li><strong>Vehicle Class:</strong> LMV = Car, MCWG = Motorcycle with Gear, TRANS = Commercial/Transport.</li>
+        <li><strong>Form 1:</strong> Self-declaration of fitness (under 40, non-transport).</li>
+        <li><strong>Form 1A:</strong> Doctor-signed medical certificate required for age 40+ or Transport class (demo rule).</li>
+        <li><strong>RTO Code:</strong> Issuing office code printed near the top of your DL card.</li>
+        <li><strong>Renewal Window:</strong> Within 1 year before/after expiry (demo rule).</li>
+        <li><strong>Demo Fee:</strong> ₹200 base placeholder.</li>
+        <li><strong>PDF Limit:</strong> DL copy, Form 1A, and optional address proof — PDF ≤ 200 KB.</li>
+        <li><strong>Photo Limit:</strong> JPG/JPEG only, max 50 KB.</li>
+      </ul>
+      <a href="dl-guidelines.html">Open Full DL Renewal Guidelines →</a>
+      <p style="font-size:11px;color:#64748b;margin-top:14px;">
+        <strong>Stuck on a field?</strong> Click the blue <strong>Z</strong> circle and ask <em>"What is Form 1A?"</em> or <em>"LMV vs MCWG?"</em>.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    document.getElementById("dl-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("demo-confirmation").style.display = "block";
+    });
+  </script>
+</body>
+</html>

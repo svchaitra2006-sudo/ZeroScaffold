@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post-Matric Scholarship Application Form - Local Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding-bottom: 140px; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: white; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h2 { margin: 0; font-size: 18px; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-size: 14px; }
+    .layout { max-width: 1080px; margin: 24px auto; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 0 16px; }
+    .panel { background: white; padding: 22px; border-radius: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+    h3 { margin-top: 0; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .field-group { margin-bottom: 16px; padding: 10px; border-radius: 6px; border: 1px solid transparent; transition: all 0.25s ease; }
+    .field-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #1e293b; }
+    .field-group input { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 13px; }
+    .hint { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .private-box { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 6px; padding: 12px; margin-top: 18px; }
+    .btn-submit { width: 100%; padding: 11px; background: #16a34a; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 10px; }
+    .btn-submit:hover { background: #15803d; }
+    #demo-confirmation { display: none; margin-top: 14px; padding: 12px; background: #dcfce7; border: 1px solid #86efac; border-radius: 6px; color: #166534; font-size: 13px; }
+    .sidebar h4 { margin: 0 0 8px 0; font-size: 14px; color: #1e3a8a; }
+    .sidebar ul { padding-left: 18px; font-size: 12px; line-height: 1.65; color: #334155; }
+    .sidebar a { color: #2563eb; font-weight: bold; font-size: 12px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-zs-page="form">
+  <header>
+    <h2>Post-Matric Scholarship — Online Form</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="scholarship-guidelines.html">Official Guidelines</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <form id="scholarship-form" class="panel">
+      <h3>Application Form (Local Demo Only — Zero Data Leaves Laptop)</h3>
+
+      <div class="field-group">
+        <label for="full-name">Full Name (as per 10th / SSC Marks Card)</label>
+        <input id="full-name" type="text" placeholder="Enter full name matching SSC marks card" />
+      </div>
+
+      <div class="field-group">
+        <label for="dob">Date of Birth</label>
+        <input id="dob" type="date" />
+      </div>
+
+      <div class="field-group">
+        <label for="income">Annual Family Income (in ₹)</label>
+        <input id="income" type="number" placeholder="Must not exceed 250000" />
+      </div>
+
+      <div class="field-group">
+        <label for="rd-number">Income Certificate RD Number</label>
+        <input id="rd-number" type="text" placeholder="e.g. RD0038123456789" />
+        <div class="hint">15-character reference number on the top right of the Income Certificate.</div>
+      </div>
+
+      <div class="field-group">
+        <label for="aishe-code">Institution AISHE / College Code</label>
+        <input id="aishe-code" type="text" placeholder="e.g. C-12345" />
+      </div>
+
+      <div class="field-group">
+        <label for="ifsc-code">Bank Account IFSC Code (DBT / NPCI Seeded)</label>
+        <input id="ifsc-code" type="text" placeholder="e.g. SBIN0001234" />
+      </div>
+
+      <div class="field-group">
+        <label for="doc-income">Upload Income Certificate (PDF, max 200 KB)</label>
+        <input id="doc-income" type="file" accept=".pdf" />
+      </div>
+
+      <div class="field-group">
+        <label for="doc-photo">Upload Passport Photograph (JPG/JPEG, max 50 KB)</label>
+        <input id="doc-photo" type="file" accept=".jpg,.jpeg" />
+      </div>
+
+      <div class="private-box">
+        <strong style="font-size:13px;color:#9f1239;">Confidential Test Inputs (Zero-PII Verification Zone)</strong>
+        <p style="font-size:11px;color:#64748b;margin:4px 0 8px 0;">Type fake text here while testing — ZeroScaffold ignores input values and does not send them to the backend.</p>
+        <div class="field-group" style="padding:4px 0;margin-bottom:8px;">
+          <label for="mock-aadhaar">Dummy Aadhaar Number (12 digits)</label>
+          <input id="mock-aadhaar" type="text" placeholder="Fake test value only" />
+        </div>
+        <div class="field-group" style="padding:4px 0;margin-bottom:0;">
+          <label for="mock-pin">Dummy Portal PIN</label>
+          <input id="mock-pin" type="password" placeholder="Fake test value only" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Application (Local Demo)</button>
+      <div id="demo-confirmation">
+        Demo submission recorded locally in your browser only. No data was uploaded or sent anywhere.
+      </div>
+    </form>
+
+    <aside class="panel sidebar" data-zs-guideline="true">
+      <h4>Quick Official Guidelines</h4>
+      <ul>
+        <li><strong>Last Date:</strong> 31 January 2027 (demo notification).</li>
+        <li><strong>Family Income Limit:</strong> Maximum ₹2,50,000 per year.</li>
+        <li><strong>Name Spelling:</strong> Must match 10th / SSC Marks Card exactly (initials and spacing).</li>
+        <li><strong>RD Number:</strong> 15-character code starting with <strong>RD</strong> printed on the top right of your Income Certificate issued by the Taluk/Tahsildar office.</li>
+        <li><strong>AISHE Code:</strong> Unique college code starting with <strong>C-</strong> or <strong>U-</strong>; check your college bonafide certificate or office.</li>
+        <li><strong>IFSC / DBT:</strong> Bank account must be in the student's name and DBT/NPCI seeded for scholarship transfer.</li>
+        <li><strong>Income Certificate / SSC PDF:</strong> PDF only, max 200 KB.</li>
+        <li><strong>Passport Photo:</strong> JPG/JPEG only, max 50 KB.</li>
+      </ul>
+      <a href="scholarship-guidelines.html">Open Full Notification &amp; Guidelines →</a>
+      <p style="font-size:11px;color:#64748b;margin-top:14px;">
+        <strong>Stuck on a field?</strong> Click the blue <strong>Z</strong> circle in the bottom-right corner and ask something like <em>"What is RD number?"</em> or <em>"Photo size limit?"</em>.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    document.getElementById("scholarship-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("demo-confirmation").style.display = "block";
+    });
+  </script>
+</body>
+</html>

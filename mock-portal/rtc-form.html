@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RTC / Pahani Request Form - Local Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding-bottom: 140px; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: white; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h2 { margin: 0; font-size: 18px; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-size: 14px; }
+    .layout { max-width: 1080px; margin: 24px auto; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 0 16px; }
+    .panel { background: white; padding: 22px; border-radius: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+    h3 { margin-top: 0; color: #0f766e; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .field-group { margin-bottom: 15px; padding: 10px; border-radius: 6px; border: 1px solid transparent; transition: all 0.25s ease; }
+    .field-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #1e293b; }
+    .field-group input, .field-group select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 13px; background: white; }
+    .hint { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .private-box { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 6px; padding: 12px; margin-top: 18px; }
+    .btn-submit { width: 100%; padding: 11px; background: #0f766e; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 10px; }
+    .btn-submit:hover { background: #115e59; }
+    #demo-confirmation { display: none; margin-top: 14px; padding: 12px; background: #dcfce7; border: 1px solid #86efac; border-radius: 6px; color: #166534; font-size: 13px; }
+    .sidebar h4 { margin: 0 0 8px 0; font-size: 14px; color: #0f766e; }
+    .sidebar ul { padding-left: 18px; font-size: 12px; line-height: 1.65; color: #334155; }
+    .sidebar a { color: #0f766e; font-weight: bold; font-size: 12px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-zs-page="rtc-form">
+  <header>
+    <h2>Revenue Dept — RTC / Pahani Extract Form</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rtc-guidelines.html">Official Guidelines</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <form id="rtc-form" class="panel">
+      <h3>RTC / Pahani Request Form (Local Demo Only)</h3>
+
+      <div class="field-group">
+        <label for="district">District</label>
+        <input id="district" type="text" placeholder="e.g. Bengaluru Urban (Demo)" />
+      </div>
+
+      <div class="field-group">
+        <label for="taluk">Taluk</label>
+        <input id="taluk" type="text" placeholder="e.g. Yelahanka (Demo)" />
+      </div>
+
+      <div class="field-group">
+        <label for="hobli">Hobli (Revenue Circle)</label>
+        <input id="hobli" type="text" placeholder="e.g. Jala / Yelahanka Hobli" />
+        <div class="hint">Subdivision inside a Taluk that groups nearby villages.</div>
+      </div>
+
+      <div class="field-group">
+        <label for="village">Village Name</label>
+        <input id="village" type="text" placeholder="Enter revenue village name" />
+      </div>
+
+      <div class="field-group">
+        <label for="survey-number">Survey Number</label>
+        <input id="survey-number" type="text" placeholder="e.g. 42" />
+      </div>
+
+      <div class="field-group">
+        <label for="surnoc-hissa">Surnoc / Hissa Number (Subdivision)</label>
+        <input id="surnoc-hissa" type="text" placeholder="e.g. */1A or 0" />
+        <div class="hint">Use * or 0 if the land survey number is not subdivided (demo rule).</div>
+      </div>
+
+      <div class="field-group">
+        <label for="khata-number">Khata Number / Owner Reference (Optional)</label>
+        <input id="khata-number" type="text" placeholder="Optional Khata / PID reference" />
+      </div>
+
+      <div class="field-group">
+        <label for="copy-type">Copy Type &amp; Demo Fee</label>
+        <select id="copy-type">
+          <option value="view">View Only RTC (Free - Local Demo)</option>
+          <option value="certified">Certified Copy PDF (₹15 Mock Demo Fee)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="rtc-id-proof">Upload ID Proof for Certified Copy (PDF, max 200 KB)</label>
+        <input id="rtc-id-proof" type="file" accept=".pdf" />
+      </div>
+
+      <div class="field-group">
+        <label for="rtc-prev-copy">Upload Previous RTC / Deed Copy (Optional, PDF, max 500 KB)</label>
+        <input id="rtc-prev-copy" type="file" accept=".pdf" />
+      </div>
+
+      <div class="private-box">
+        <strong style="font-size:13px;color:#9f1239;">Confidential Test Inputs (Zero-PII Verification Zone)</strong>
+        <p style="font-size:11px;color:#64748b;margin:4px 0 8px 0;">Type fake text here while testing — ZeroScaffold ignores input values and does not send them to the backend.</p>
+        <div class="field-group" style="padding:4px 0;margin-bottom:8px;">
+          <label for="mock-aadhaar">Dummy Aadhaar Number (12 digits)</label>
+          <input id="mock-aadhaar" type="text" placeholder="Fake test value only" />
+        </div>
+        <div class="field-group" style="padding:4px 0;margin-bottom:0;">
+          <label for="mock-pin">Dummy Portal PIN</label>
+          <input id="mock-pin" type="password" placeholder="Fake test value only" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Generate / Request RTC (Local Demo)</button>
+      <div id="demo-confirmation">
+        Demo RTC request recorded locally in your browser only. No data or payment was sent anywhere.
+      </div>
+    </form>
+
+    <aside class="panel sidebar" data-zs-guideline="true">
+      <h4>Quick Official Guidelines (RTC)</h4>
+      <ul>
+        <li><strong>RTC / Pahani:</strong> Record of Rights, Tenancy and Crops showing ownership, plot size, and crop details.</li>
+        <li><strong>Hobli:</strong> Revenue circle inside a Taluk that groups multiple villages.</li>
+        <li><strong>Survey Number:</strong> Main land plot number from an old RTC or sale deed.</li>
+        <li><strong>Surnoc &amp; Hissa:</strong> Subdivision codes for split plots; use <strong>*</strong> or <strong>0</strong> if unsplit (demo rule).</li>
+        <li><strong>Khata Number:</strong> Optional owner account reference useful when multiple owners share one Survey No.</li>
+        <li><strong>Demo Fee:</strong> View Only is free; Certified Copy is ₹15 (mock fee).</li>
+        <li><strong>ID Proof:</strong> PDF only, max 200 KB (certified copy only).</li>
+        <li><strong>Previous RTC / Deed:</strong> Optional PDF, max 500 KB.</li>
+        <li><strong>Timeline:</strong> Instant demo preview / 1–2 working days for demo certified copy.</li>
+      </ul>
+      <a href="rtc-guidelines.html">Open Full RTC Guidelines →</a>
+      <p style="font-size:11px;color:#64748b;margin-top:14px;">
+        <strong>Stuck on a field?</strong> Click the blue <strong>Z</strong> circle and ask <em>"What is Surnoc / Hissa?"</em> or <em>"PDF size limit?"</em>.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    document.getElementById("rtc-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("demo-confirmation").style.display = "block";
+    });
+  </script>
+</body>
+</html>
