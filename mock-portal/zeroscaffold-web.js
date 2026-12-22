@@ -1,4 +1,4 @@
-﻿if (typeof chrome === 'undefined') { window.chrome = {}; }
+if (typeof chrome === 'undefined') { window.chrome = {}; }
 if (!chrome.runtime) { chrome.runtime = { onMessage: { addListener: () => {} } }; }
 // ZERO-PII GUARANTEE IN CODE:
 // We ONLY scan clickable link/button text, form <label>/placeholder metadata,
@@ -316,7 +316,7 @@ function injectFloatingAssistant() {
       <div class="zs-header">
         <div>
           <span class="zs-title">ZeroScaffold Guide</span>
-          <span class="zs-sub">Zero-PII Assistant â€¢ Local Demo</span>
+          <span class="zs-sub">Zero-PII Assistant • Local Demo</span>
         </div>
         <div class="zs-actions">
           <button class="zs-clear" id="zs-clear" type="button" title="Clear highlight & chat">Clear</button>
