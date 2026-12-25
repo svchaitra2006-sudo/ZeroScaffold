@@ -73,3 +73,7 @@ Verify at `http://127.0.0.1:8000/` → should return `{"status":"ok","gemini_rea
 
 ### 3. Open the Local Sandbox
 Open `mock-portal/index.html` in Chrome and click the blue **`Z`** circle in the bottom-right corner.
+
+## Contributors
+- Seelam Venkata Chaitra (@svchaitra2006-sudo)
+- V. Dileep Kumar Reddy (@yoursdilip06)
